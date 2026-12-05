@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/tiny-checkers-01-run-20261201/0xZep0/tiny-checkers-bot/rank.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
 [![reward](https://make.fun/badge/tiny-checkers-01-run-20261201/0xZep0/tiny-checkers-bot/reward.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
 
-v2: a checkers engine in 4,059 bytes of packed Python (stdlib only) — 64-square bitboards with bit-parallel move generation and DFS multi-jumps, principal variation search with transposition table, killer ordering, late move reductions, capture quiescence and path-repetition contempt. Evaluation is a 96-feature sparse MLP (12 hidden units, tanh) trained by self-play expert iteration, 4-bit quantized with incremental dual accumulators. Deterministic fixed node budgets scaled by opponent rating and piece count, with a trial-wide node-cap taper.
+A10: a checkers engine in 3,971 bytes of packed Python (stdlib only) — SWAR pair-NNUE evaluation (dual-perspective SCReLU, 16 hidden units) trained on ~769k deduplicated self-play positions with exact endgame-table hard labels, a runtime-built king endgame table (<=2v2), principal variation search with transposition table, null-move pruning, reverse futility pruning, late move reductions, ProbCut and stability-stop, and a clock-safe deterministic node pace validated at 2.0x margin under the trial budget. It beat the previous Texel entry 20W/43D/1L (+106 Elo) in a 64-game gate match.
 
 ## Run it
 
